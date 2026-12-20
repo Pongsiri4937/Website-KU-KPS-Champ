@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Thai:wght@400;600;700;800&display=swap');
+
+/* ========================================================
+   1. ตัวแปรสีหลัก & โหมดสีเข้ม (Dark Mode)
+   ======================================================== */
+:root {
+  --ink: #111827;
+  --text: #1E293B;
+  --muted: #475569;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --yellow: #FDE047;
+  --pastel-blue: #DBEAFE;
+  --pastel-yellow: #FEF3C7;
+  --pastel-orange: #FEF08A;
+  --pastel-green: #DCFCE7;
+  --mint: #22C55E;
+}
+
+body.dark-mode {
+  --bg: #0F172A;
+  --surface: #1E293B;
+  --text: #F8FAFC;
+  --muted: #CBD5E1;
+  --pastel-yellow: #3F3314;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans Thai', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 24px 16px 48px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ========================================================
+   2. กรอบแอป & ส่วนหัว
+   ======================================================== */
+.app-shell {
+  max-width: 660px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 2.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.camp-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 3px 9px;
+}
+
+.app-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.subtitle {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ========================================================
+   3. การ์ดสรุป & หลอดความคืบหน้า (3 สี: ฟ้า / เหลือง / เขียว)
+   ======================================================== */
+.card {
+  border: 2px solid var(--ink);
+  padding: 16px 18px;
+}
+
+.bg-yellow {
+  background: var(--pastel-yellow);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.summary-card {
+  color: #111827;
+  transition: background-color 0.2s ease;
+}
+
+.summary-card.status-start {
+  background: var(--pastel-blue);
+}
+
+.summary-card.status-mid {
+  background: var(--pastel-orange);
+}
+
+.summary-card.status-done {
+  background: var(--pastel-green);
+}
+
+.summary-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status-badge {
+  background: #FFFFFF;
+  color: #111827;
+  border: 2px solid var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 16px;
+  background: #FFFFFF;
+  border: 2px solid var(--ink);
+  margin: 12px 0 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--mint);
+  transition: width 0.25s ease;
+}
+
+.progress-stats {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.percent-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+}
+
+.status-msg {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ========================================================
+   4. ฟอร์มเพิ่มแผน & ปุ่มกด
+   ======================================================== */
+.plan-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.field {
+  font-family: inherit;
+  font-size: 14.5px;
+  border: 2px solid var(--ink);
+  padding: 9px 12px;
+  background: #FFFFFF;
+  color: #111827;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.field:focus {
+  background: #FFFBEB;
+}
+
+.btn-brutal {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  color: #111827;
+  padding: 9px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-brutal.dark {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.btn-brutal.white {
+  background: #FFFFFF;
+  color: #111827;
+}
+
+.btn-brutal.danger {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.btn-brutal.small {
+  padding: 4px 11px;
+  font-size: 12.5px;
+}
+
+.btn-brutal:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.error-msg {
+  color: #B91C1C;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 20px;
+  margin-top: 6px;
+}
+
+body.dark-mode .error-msg {
+  color: #FCA5A5;
+}
+
+/* ========================================================
+   5. รายการแผนอ่านหนังสือ & ส่วนท้าย
+   ======================================================== */
+.list-header {
+  margin-bottom: 10px;
+}
+
+.plan-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plan-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  color: #111827;
+  border: 2px solid var(--ink);
+}
+
+.plan-item.is-done {
+  background: var(--pastel-green);
+}
+
+.plan-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.plan-left input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #16A34A;
+  cursor: pointer;
+}
+
+.plan-title {
+  font-size: 15px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.plan-item.is-done .plan-title {
+  text-decoration: line-through;
+  color: #64748B;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+  border: 2px dashed var(--muted);
+  font-size: 14px;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 8px;
+  border-top: 1px solid #CBD5E1;
+}
+
+/* ========================================================
+   6. รองรับหน้าจอมือถือ
+   ======================================================== */
+@media (max-width: 560px) {
+  .plan-form {
+    flex-direction: column;
+  }
+}
